@@ -33,11 +33,13 @@ class CalculatorTest {
     void subtractNegativeResult() {
         assertEquals(-4, calc.subtract(3, 7));
     }
+
     @Test
     @DisplayName("multiply: эерэг тоонууд")
     void multiplyPositive() {
         assertEquals(28, calc.multiply(4, 7));
     }
+
     @Test
     @DisplayName("multiply: тэгээр үржих")
     void multiplyByZero() {
@@ -65,6 +67,38 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: 0-д хуваах")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
-    } 
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("multiply: int overflow")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хуваарь")
+    void divideByNegative() {
+        assertEquals(-3, calc.divide(7, -2));
+    }
+
+    @Test
+    @DisplayName("divide: хуваагдагч 0")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    @DisplayName("divide: хуваарь 1 ба -1")
+    void divideByOneAndMinusOne() {
+        assertEquals(7, calc.divide(7, 1));
+        assertEquals(-7, calc.divide(7, -1));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 overflow")
+    void divideOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+    }
 }
