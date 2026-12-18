@@ -101,4 +101,16 @@ class CalculatorTest {
     void divideOverflowThrows() {
         assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн тохиолдол")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(50, 200), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь 0")
+    void percentOfZeroTotal() {
+        assertEquals(0.0, calc.percentOf(50, 0), 1e-9);
+    }
 }
